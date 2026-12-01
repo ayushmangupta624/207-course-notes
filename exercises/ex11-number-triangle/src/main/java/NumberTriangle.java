@@ -177,7 +177,6 @@ public class NumberTriangle {
     // of the "APIs, JSON, and Files" chapter.
     BufferedReader br = Files.newBufferedReader(Path.of(fname));
 
-    // The row of NumberTriangle objects built on the previous iteration.
     List<NumberTriangle> previousRow = new ArrayList<>();
 
     // We need to return the top of the NumberTriangle, so here is a variable for it.
@@ -196,8 +195,6 @@ public class NumberTriangle {
           top = currentRow.get(0);
         }
 
-        // Node i of the previous row gets nodes i and i + 1 of this row as its
-        // children, so neighbouring parents share a child (the aliasing).
         for (int i = 0; i < previousRow.size(); i++) {
           previousRow.get(i).setLeft(currentRow.get(i));
           previousRow.get(i).setRight(currentRow.get(i + 1));
