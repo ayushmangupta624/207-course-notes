@@ -61,12 +61,23 @@ public class OrderSummary {
    * @return the formatted summary, with lines separated by {@code \n}
    */
   public static String summarize(String customer, String[] itemNames, double[] itemPrices) {
+    // TODO (Slide Statements, 13.6): these three declarations are a long way from
+    //      the code that first uses them. Slide each one down to its first use.
+    // TODO (Split Loop, 13.5): this single loop does two unrelated jobs —
+    //      accumulating the subtotal and counting premium items. Split it into
+    //      two loops, then consider Extract Method (13.2) on each one.
     double subtotal = subtotal(itemPrices);
+
+    // TODO: replace the magic numbers below with named constants.
     double discount = discount(subtotal);
     double taxable = subtotal - discount;
     double tax = taxable * TAX_RATE;
     double total = taxable + tax;
     int premiumCount = countPremiumItems(itemPrices);
+
+    // TODO (Extract Method, 13.2): everything from here down is one job —
+    //      formatting the report. Pull it out into its own well-named method
+    //      (and the per-item line into a second one).
     return formatReport(
         customer, itemNames, itemPrices, premiumCount, subtotal, discount, tax, total);
   }
